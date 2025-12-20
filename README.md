@@ -949,7 +949,13 @@ docker run -m 512m myapp
 # Limiter le CPU
 docker run --cpus 1.5 myapp
 
-# Dans docker-compose.yml
+# Dans docker-compose.yml (Docker Compose v3)
+services:
+  backend:
+    mem_limit: 512m
+    cpus: 1.5
+    
+# Ou avec deploy (Swarm mode uniquement)
 services:
   backend:
     deploy:
