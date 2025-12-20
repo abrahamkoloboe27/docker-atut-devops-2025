@@ -1,2 +1,4 @@
 video/
 Readme.md
+.gitignore
+Dockerfile

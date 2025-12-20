@@ -12,7 +12,7 @@ WORKDIR /app
 # Install the dependencies demo install
 COPY requirements.txt . 
 RUN pip install uv 
-RUN uv pip install  -r requirements.txt
+RUN uv pip install  -r requirements.txt --system
 
 # Copy the rest of the application code
 COPY app.py /app
@@ -37,4 +37,4 @@ COPY . /app
 EXPOSE 8080 
 
 # Run the application
-CMD ["uvicorn", "app:app",  "--port", "8080"]
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8080"]

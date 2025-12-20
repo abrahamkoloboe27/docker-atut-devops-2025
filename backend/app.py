@@ -21,10 +21,11 @@ logging.basicConfig(
 # Après l'initialisation de app = FastAPI(...)
 
 # Configuration des origines autorisées
+# ⚠️ Important : ne pas utiliser "*" avec allow_credentials=True.
 origins = [
     "http://localhost",
-    "http://localhost:80",    # Pour d'autres services
-    "*"                         # Pour autoriser toutes les origines
+    "http://127.0.0.1",
+    "http://localhost:80",    # Frontend exposé via Nginx
 ]
 
 
@@ -59,7 +60,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_credentials=True,
+    #allow_credentials=True,
     allow_methods=["*"],        # Autorise toutes les méthodes HTTP
     allow_headers=["*"]         # Autorise tous les headers
 )

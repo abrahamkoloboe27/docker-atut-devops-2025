@@ -1,25 +1,31 @@
 services:
   frontend:
-    image: ghcr.io/abrahamkoloboe27/demo-cicd-atut-frontend:latest
+    #image: frontend:v0
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
     container_name: frontend
     ports:
       - "80:80"
     networks:
-      - demo-cicd-atut-network
+      - atut-docker-lab
     volumes:
       - frontend:/usr/share/nginx/html
   backend:
-    image: ghcr.io/abrahamkoloboe27/demo-cicd-atut-backend:latest
+    #image: api:v0
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: backend
     ports:
       - "8080:8080"
     networks:
-      - demo-cicd-atut-network
+      - atut-docker-lab
     volumes:
       - backend:/app
 
 networks:
-  demo-cicd-atut-network:
+  atut-docker-lab:
     driver: bridge
 
 volumes:
