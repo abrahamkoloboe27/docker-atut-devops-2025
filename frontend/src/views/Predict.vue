@@ -8,7 +8,6 @@ import { usePrediction } from '../composables/usePrediction';
 
 const { 
   selectedFile, 
-  imageUrl, 
   error: uploadError, 
   handleFileChange 
 } = useImageUpload();
